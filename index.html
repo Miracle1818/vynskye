@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #ffe6fa 0%, #b5f3ff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #ff6f91;
+    }
+    .center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .cute-btn {
+      background: #ffb6b9;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      padding: 15px 35px;
+      font-size: 1.3rem;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 4px 16px #ffb6b966;
+      transition: all 0.3s;
+      margin-top: 20px;
+    }
+    .cute-btn:hover {
+      transform: scale(1.08) rotate(-2deg);
+      background: #ff6f91;
+    }
+    .sticker {
+      width: 150px;
+      margin-bottom: 15px;
+      animation: bounce 1.2s infinite alternate;
+    }
+    @keyframes bounce {
+      to { transform: translateY(-15px) rotate(-6deg); }
+    }
+    .envelope {
+      width: 160px;
+      height: 120px;
+      position: relative;
+      margin: 40px auto;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .envelope .flap {
+      width: 160px;
+      height: 60px;
+      background: #fff;
+      border: 2px solid #ffb6b9;
+      border-bottom: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 10px 10px 0 0;
+      z-index: 2;
+      transform-origin: bottom;
+      transition: transform 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+    }
+    .envelope.open .flap {
+      transform: rotateX(-120deg);
+    }
+    .envelope .body {
+      width: 160px;
+      height: 80px;
+      background: #fff;
+      border: 2px solid #ffb6b9;
+      border-radius: 0 0 16px 16px;
+      position: absolute;
+      top: 40px;
+      left: 0;
+      z-index: 1;
+    }
+    .envelope .letter {
+      width: 140px;
+      height: 70px;
+      background: #ffe6fa;
+      border-radius: 8px;
+      position: absolute;
+      top: 50px;
+      left: 10px;
+      z-index: 3;
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: #ff6f91;
+      font-weight: bold;
+      transition: opacity 0.5s;
+    }
+    .envelope.open .letter {
+      opacity: 1;
+      animation: letter-pop 0.7s;
+    }
+    .letter-content {
+      opacity: 0;
+      transform: scale(0.7) rotate(-8deg);
+      animation: text-pop 0.7s 0.5s forwards;
+    }
+    @keyframes letter-pop {
+      0% { transform: scale(0.7); }
+      80% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    @keyframes text-pop {
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+    .cute-container {
+      background: #fffbe7;
+      border-radius: 25px;
+      box-shadow: 0 8px 32px #ffb6b944;
+      padding: 25px;
+      width: 90%;
+      max-width: 400px;
+      max-height: 70vh;
+      margin: 20px auto;
+      text-align: center;
+      position: relative;
+      border: 3px dashed #ffb6b9;
+      animation: pop 0.7s;
+      display: flex;
+      flex-direction: column;
+    }
+    .scrollable-content {
+      overflow-y: auto;
+      padding-right: 10px;
+      flex-grow: 1;
+      scrollbar-width: thin;
+      scrollbar-color: #ffb6b9 #ffe6fa;
+    }
+    .scrollable-content::-webkit-scrollbar {
+      width: 6px;
+    }
+    .scrollable-content::-webkit-scrollbar-track {
+      background: #ffe6fa;
+      border-radius: 10px;
+    }
+    .scrollable-content::-webkit-scrollbar-thumb {
+      background-color: #ffb6b9;
+      border-radius: 10px;
+    }
+    @keyframes pop {
+      0% { transform: scale(0.7); }
+      80% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    .cute-text {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin: 10px 0;
+      text-shadow: 1px 1px 0 #fff;
+    }
+    .cute-text span.emoji {
+      font-size: 1.3rem;
+    }
+    .instruction-text {
+      color: #ff6f91;
+      font-size: 1rem;
+      margin-top: 10px;
+      text-align: center;
+    }
+    .heart {
+      color: #ff6f91;
+      font-size: 2rem;
+      margin: 10px 0;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    @media (min-width: 768px) {
+      .sticker {
+        width: 180px;
+      }
+      .cute-btn {
+        padding: 18px 40px;
+        font-size: 1.5rem;
+      }
+      .cute-text {
+        font-size: 1.3rem;
+      }
+      .cute-container {
+        max-width: 450px;
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="page1" class="center">
+    <img class="sticker" src="vyn.png" alt="Sticker Lucu">
+    <button class="cute-btn" onclick="showEnvelope()">Klik Aku!</button>
+  </div>
+
+  <div id="envelopePage" class="center" style="display:none;">
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+      <div class="flap"></div>
+      <div class="body"></div>
+      <div class="letter" id="letterText">
+        <span class="letter-content">Hallow cantik</span>
+      </div>
+    </div>
+    <div class="instruction-text">Klik suratnya ya!</div>
+  </div>
+
+  <div id="page2" class="center" style="display:none;">
+    <img class="sticker" src="vynu.png" alt="Sticker Lucu">
+    <div class="cute-container">
+      <div class="scrollable-content">
+        <div class="cute-text">
+          alowww cantik mueheheh<span class="emoji">💕😘</span><br><br>
+          ✿✿✿✿✿✿✿✿<br><br>
+          Happy Girlfriend Day untuk perempuan tercantik<br>
+          Terhebat termanis tersayang terbaik <br>
+          yang paling ku Cintai <span class="emoji">💖</span><br><br>
+          
+          Hehehehe maaf aku ngga bisa cepet ngirimin nya ke kamu <span class="emoji">😁</span><br><br>
+          
+          Sayang banget banget sama kamu<br><br>
+          
+          Terima kasih udah mau perhatian sama aku <br>
+          selalu baik sama aku walaupun aku agak bandel<br>
+          muehehe<span class="emoji">😊💕</span><br><br>
+          
+          Makasih udah mau sabar saat ngadepin aku,<br>
+          selalu mau nemenin aku,kamu udah jadi yang terbaik buat aku,<br>
+          udah mau sayang sama aku,huhuhuh makasih udah mau selalu disebelah aku <br><br>
+          
+          Tetep bareng aku terus yah mueheheh<span class="emoji">💕😘</span><br>
+          ngga maksakok muehehe<span class="emoji">😊💕</span><br><br>
+          
+          Kamu itu yang paling aku sayang di dunia ini  <br><br><br>
+          
+          Satu hal lagi hampir lupa <br><br>
+          
+          I LOVE YOU , ALWAYS.<span class="emoji">💕💕🌹</span><br><br>
+          
+          dan <br><br>
+          
+          Happy National Girlfriend Day <span class="emoji">🌹🌹</span>
+        </div>
+      </div>
+      <div class="heart">💌</div>
+    </div>
+  </div>
+
+  <script>
+    function showEnvelope() {
+      document.getElementById('page1').style.display = 'none';
+      document.getElementById('envelopePage').style.display = 'flex';
+    }
+    
+    function openEnvelope() {
+      const envelope = document.getElementById('envelope');
+      const letterContent = document.querySelector('.letter-content');
+      
+      envelope.classList.add('open');
+      
+      // Trigger text animation after flap opens
+      setTimeout(() => {
+        letterContent.style.animation = "text-pop 0.7s forwards";
+      }, 500);
+      
+      // Show final page after animations complete
+      setTimeout(() => {
+        document.getElementById('envelopePage').style.display = 'none';
+        document.getElementById('page2').style.display = 'flex';
+        
+        // Scroll to top of message container
+        const scrollable = document.querySelector('.scrollable-content');
+        if (scrollable) {
+          scrollable.scrollTop = 0;
+        }
+      }, 1800);
+    }
+    
+    // Handle mobile touch events
+    document.addEventListener('DOMContentLoaded', function() {
+      const envelope = document.getElementById('envelope');
+      if (envelope) {
+        envelope.addEventListener('touchstart', function(e) {
+          e.preventDefault();
+          openEnvelope();
+        }, { passive: false });
+      }
+    });
+  </script>
+</body>
+</html>
